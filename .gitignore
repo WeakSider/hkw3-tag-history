@@ -1,0 +1,6 @@
+# never commit raw data or the passcode
+*.xlsx
+tag_history.json
+passcode.txt
+__pycache__/
+.DS_Store

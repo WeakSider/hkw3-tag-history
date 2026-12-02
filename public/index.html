@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#123a5e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tag History">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>Tag History – HKW3</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><span class="logo" aria-hidden="true">T</span>Tag History <span class="proj">HKW3</span></div>
+    <nav class="tabs-top" aria-label="Sections">
+      <button type="button" data-tab="search" aria-current="page">Search</button>
+      <button type="button" data-tab="bulk">Bulk convert</button>
+      <button type="button" data-tab="info">Info</button>
+    </nav>
+    <div id="dsdate" class="dsdate"></div>
+  </div>
+</header>
+
+<div class="searchwrap" id="searchwrap">
+  <div class="sbox">
+    <input id="q" type="text" inputmode="search" placeholder="Loading data…" aria-label="Search tag, old or current"
+           autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="search" disabled>
+    <button type="button" id="clear" class="clear" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="modes" role="group" aria-label="Match mode">
+    <button type="button" data-mode="smart" aria-pressed="true">Smart</button>
+    <button type="button" data-mode="exact" aria-pressed="false">Exact</button>
+    <button type="button" data-mode="contains" aria-pressed="false">Contains</button>
+  </div>
+</div>
+
+<main>
+  <section id="v-search" class="view on" aria-label="Search">
+    <aside id="side" class="side"></aside>
+    <div class="res">
+      <div id="status" class="status" aria-live="polite"></div>
+      <div id="summary"></div>
+      <div id="cards" class="cards"></div>
+      <button type="button" id="more" class="btn more" hidden>Show more</button>
+      <div id="empty" class="empty"></div>
+    </div>
+  </section>
+
+  <section id="v-bulk" class="view" aria-label="Bulk convert">
+    <h2>Bulk convert</h2>
+    <p class="lead">Paste tags, one per line, e.g. from an old cable schedule, redline or punch list.</p>
+    <textarea id="bulkIn" rows="7" placeholder="10UBA17RO101W8001&#10;30MBJ10W0001&#10;30BBBW2025" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Tags to convert"></textarea>
+    <div class="row">
+      <button type="button" class="btn" id="bulkCopy" disabled>Copy for Excel</button>
+      <button type="button" class="btn" id="bulkCsv" disabled>Download CSV</button>
+      <button type="button" class="btn" id="bulkShare" hidden disabled>Share</button>
+      <button type="button" class="btn ghost" id="bulkClear">Clear</button>
+    </div>
+    <div id="bulkSum" class="status"></div>
+    <div id="bulkOut"></div>
+  </section>
+
+  <section id="v-info" class="view" aria-label="Info"></section>
+</main>
+
+<nav class="tabs-bottom" aria-label="Sections">
+  <button type="button" data-tab="search" aria-current="page"><span class="ic" aria-hidden="true">⌕</span>Search</button>
+  <button type="button" data-tab="bulk"><span class="ic" aria-hidden="true">≡</span>Bulk</button>
+  <button type="button" data-tab="info"><span class="ic" aria-hidden="true">i</span>Info</button>
+</nav>
+
+<div id="lock" class="lock" hidden>
+  <form id="lockForm" class="lockbox" autocomplete="off">
+    <div class="logo big" aria-hidden="true">T</div>
+    <h1>Tag History – HKW3</h1>
+    <p>Enter the site passcode. You only need to do this once on this device.</p>
+    <input id="pass" type="text" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false"
+           placeholder="XXXX-XXXX" aria-label="Passcode" enterkeyhint="go">
+    <button type="submit" class="btn primary" id="unlock">Unlock</button>
+    <p id="lockMsg" class="lockmsg" role="alert"></p>
+  </form>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="nojs">This app needs JavaScript.</p></noscript>
+</body>
+</html>
